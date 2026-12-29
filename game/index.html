@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero Hour</title>
+<meta name="description" content="A cybersecurity incident response game on a live 3D network map. Find the way in, clean out every infected machine, and keep the company alive.">
+<meta name="theme-color" content="#020a06">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@400;500;600&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="menu">
+
+<div id="stage"><canvas id="map" aria-hidden="true"></canvas><canvas id="over" tabindex="0" role="application" aria-label="Network map. Arrow keys turn it, plus and minus zoom, N selects the next problem. Every machine is also in the All machines panel."></canvas><div id="quick" hidden></div></div>
+<div id="gear" role="group" aria-label="How machines look"></div>
+
+<header id="bar">
+  <div class="who"><strong id="firm"></strong><span id="case"></span></div>
+  <div class="stat"><span>Clock</span><b id="clock">0:00</b></div>
+  <div class="stat wide"><span class="row"><span id="lossText">Losses</span><span id="rate"></span></span><div class="meter" role="img" aria-labelledby="lossText"><i id="lossBar"></i></div></div>
+  <div class="stat"><span><span class="lg">Crown jewels</span><span class="sm">Jewels</span></span><b id="jewel">Safe</b></div>
+  <button id="plan" class="go"></button>
+  <div class="two" role="group" aria-label="Map view"><button id="vCity" data-view="city">City</button><button id="vStars" data-view="stars"><span class="lg">Constellation</span><span class="sm">Stars</span></button><button id="vStack" data-view="stack">Floors</button></div>
+  <button id="vNext" data-do="view"></button>
+  <button id="toUi">Interface</button>
+  <button id="toMenu">Menu</button>
+</header>
+<div id="advice"><span role="status"></span><button data-do="hint" title="Each new hint costs 100 points">Hint</button></div>
+
+<main id="desk">
+  <section id="news" hidden aria-live="polite"></section>
+  <nav id="tabs" aria-label="Panels"></nav>
+  <section class="panel" id="pThreat" aria-label="Attackers"></section>
+  <section class="panel" id="pMachine" aria-label="Selected machine"></section>
+  <section class="panel" id="pFeed" aria-label="Event log"></section>
+  <section class="panel" id="pCrew" aria-label="Crews"></section>
+  <section class="panel" id="pList" aria-label="All machines"></section>
+</main>
+
+<div id="coach" hidden></div>
+
+<section id="menu">
+  <h1><svg viewBox="0 0 607 82" role="img" aria-label="Zero Hour"><path transform="translate(5 11)" fill="none" stroke="currentColor" stroke-width="10" d="M-5 0H48V8L0 52V60H53"/><path transform="translate(77 11)" fill="none" stroke="currentColor" stroke-width="10" d="M53 0H0V60H53M0 30H44"/><path transform="translate(149 11)" fill="none" stroke="currentColor" stroke-width="10" d="M0 65V0H38L48 10V25L38 35H0M34 35L48 48V65"/><g fill="none" stroke-width="12"><path stroke="var(--main)" d="M265.19 8.89A34 34 0 0 1 276.21 15.26M279.74 18.79A34 34 0 0 1 286.11 29.81M287.4 34.64A34 34 0 0 1 287.4 47.36M286.11 52.19A34 34 0 0 1 279.74 63.21M276.21 66.74A34 34 0 0 1 265.19 73.11M260.36 74.4A34 34 0 0 1 247.64 74.4M242.81 73.11A34 34 0 0 1 231.79 66.74M228.26 63.21A34 34 0 0 1 221.89 52.19M220.6 47.36A34 34 0 0 1 220.6 34.64M221.89 29.81A34 34 0 0 1 228.26 18.79M231.79 15.26A34 34 0 0 1 242.81 8.89"/><path stroke="var(--bad)" d="M247.64 7.6A34 34 0 0 1 260.36 7.6"/><path stroke="currentColor" stroke-width="5.04" d="M254 51.2V16.84"/></g><circle cx="254" cy="41" r="5.52" fill="currentColor"/><path transform="translate(338 11)" fill="none" stroke="currentColor" stroke-width="10" d="M0 -5V65M48 -5V65M0 30H48"/><path transform="translate(410 11)" fill="none" stroke="currentColor" stroke-width="10" d="M10 0H38L48 10V50L38 60H10L0 50V10Z"/><path transform="translate(482 11)" fill="none" stroke="currentColor" stroke-width="10" d="M0 -5V50L10 60H38L48 50V-5"/><path transform="translate(554 11)" fill="none" stroke="currentColor" stroke-width="10" d="M0 65V0H38L48 10V25L38 35H0M34 35L48 48V65"/></svg></h1>
+  <p>Someone is inside the network. Find where they got in, clean out every infected machine, and keep the company alive while you do it.</p>
+  <div id="choices"></div>
+  <form id="codeForm"><label for="codeIn">Play a case code</label><input id="codeIn" name="case" placeholder="ZH5-K7MQX" autocomplete="off" spellcheck="false" maxlength="12"><button>Play</button><span id="codeMsg" role="status"></span></form>
+</section>
+
+<section id="doc" role="dialog" aria-modal="true" aria-labelledby="docT" hidden></section>
+<section id="sheet" hidden tabindex="-1"></section>
+<aside id="ui" hidden tabindex="-1" aria-label="Interface settings"></aside>
+<div id="crt" aria-hidden="true"><i></i></div>
+<div id="live" class="away" aria-live="polite"></div>
+
+<script src="story.js"></script>
+<script src="evidence.js"></script>
+<script src="sim.js"></script>
+<script src="debrief.js"></script>
+<script src="gear.js"></script>
+<script src="map3d.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

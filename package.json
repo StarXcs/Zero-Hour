@@ -1,0 +1,16 @@
+{
+  "name": "zero-hour",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cybersecurity incident response game on a live 3D network map",
+  "scripts": {
+    "start": "node tests/serve.js",
+    "test": "node tests/evidence.js && node tests/debrief.js",
+    "test:balance": "node tests/career.js && node tests/balance.js",
+    "test:browser": "node tests/browser.js",
+    "logo": "node tools/logo.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
